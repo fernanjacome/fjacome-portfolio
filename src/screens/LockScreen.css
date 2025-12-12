@@ -1,0 +1,102 @@
+.lock-wrapper {
+    position: absolute;
+    inset: 0;
+    background-image: url("./background.jpeg");
+    background-size: cover;
+    background-position: center;
+    color: rgba(255, 255, 255, 0.9);
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+/* Blur overlay */
+.lock-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Ensure content above blur */
+.lock-wrapper>* {
+    position: relative;
+    z-index: 2;
+}
+
+/* Top bar */
+.lock-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    font-size: 14px;
+}
+
+.lock-status {
+    display: flex;
+    gap: 14px;
+}
+
+/* Center */
+.lock-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -40px;
+}
+
+.lock-date {
+    font-size: 22px;
+    opacity: 0.85;
+    font-weight: 700;
+}
+
+.lock-time {
+    font-size: 120px;
+    font-weight: 600;
+    letter-spacing: -4px;
+}
+
+/* Login */
+.lock-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 60px;
+}
+
+.lock-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: url("./avatar.jpg") center/cover no-repeat,
+        radial-gradient(circle, #5a8cff, #2d3cff);
+}
+
+.lock-user {
+    font-size: 16px;
+}
+
+.lock-login input {
+    width: 220px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.lock-login input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lock-hint {
+    font-size: 12px;
+    opacity: 0.7;
+}

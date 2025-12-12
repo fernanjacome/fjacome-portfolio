@@ -1,0 +1,130 @@
+:root {
+  --glass: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --blur: blur(12px);
+  --accent: #0A84FF;
+  --spinner-color: #69717d;
+  --spinner-size: 48px;
+}
+
+body {
+  /* background: #833AB4;
+  background: linear-gradient(144deg, rgba(131, 58, 180, 1) 0%, rgba(255, 255, 255, 1) 37%, rgba(255, 255, 255, 1) 63%, rgba(252, 176, 69, 1) 100%);
+  background-repeat: no-repeat; */
+  overflow: hidden;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+}
+
+.card {
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .4);
+}
+
+.iphone-frame {
+  transform: scale(0.9);
+}
+
+@media (min-width: 1200px) {
+  .iphone-frame {
+    transform: scale(1.05);
+  }
+}
+
+.spinner {
+  position: relative;
+  display: inline-block;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+}
+
+.spinner.center {
+  display: block;
+  margin: auto;
+}
+
+.spinner-blade {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--spinner-size) * 0.075);
+  height: calc(var(--spinner-size) * 0.28);
+  border-radius: calc(var(--spinner-size) * 0.05);
+  background-color: transparent;
+  transform-origin: center calc(var(--spinner-size) * -0.22);
+  animation: spinner-fade 1s infinite linear;
+}
+
+/* 12 blades */
+.spinner-blade:nth-child(1) {
+  transform: rotate(0deg);
+  animation-delay: 0s;
+}
+
+.spinner-blade:nth-child(2) {
+  transform: rotate(30deg);
+  animation-delay: .083s;
+}
+
+.spinner-blade:nth-child(3) {
+  transform: rotate(60deg);
+  animation-delay: .166s;
+}
+
+.spinner-blade:nth-child(4) {
+  transform: rotate(90deg);
+  animation-delay: .249s;
+}
+
+.spinner-blade:nth-child(5) {
+  transform: rotate(120deg);
+  animation-delay: .332s;
+}
+
+.spinner-blade:nth-child(6) {
+  transform: rotate(150deg);
+  animation-delay: .415s;
+}
+
+.spinner-blade:nth-child(7) {
+  transform: rotate(180deg);
+  animation-delay: .498s;
+}
+
+.spinner-blade:nth-child(8) {
+  transform: rotate(210deg);
+  animation-delay: .581s;
+}
+
+.spinner-blade:nth-child(9) {
+  transform: rotate(240deg);
+  animation-delay: .664s;
+}
+
+.spinner-blade:nth-child(10) {
+  transform: rotate(270deg);
+  animation-delay: .747s;
+}
+
+.spinner-blade:nth-child(11) {
+  transform: rotate(300deg);
+  animation-delay: .83s;
+}
+
+.spinner-blade:nth-child(12) {
+  transform: rotate(330deg);
+  animation-delay: .913s;
+}
+
+@keyframes spinner-fade {
+  0% {
+    background-color: var(--spinner-color);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
