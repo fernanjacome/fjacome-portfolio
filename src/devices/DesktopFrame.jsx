@@ -4,7 +4,7 @@ import "./DesktopFrame.css";
 import BootScreen from "../screens/BootScreen";
 import LockScreen from "../screens/LockScreen";
 import DesktopUI from "../screens/desktop/DesktopUI.jsx";
-import macbookFrame from "/macbook.png";
+import macbookFrame from "./macbook.png";
 
 export default function DesktopFrame() {
   const [booting, setBooting] = useState(true);
