@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import "./LockScreen.css";
+import Spinner from "../components/Spinner";
 
 export default function LockScreen({ onUnlock }) {
   const [time, setTime] = useState(new Date());
+  const [pass, setPass] = useState(false);
   const [password, setPassword] = useState("");
 
   useEffect(() => {
@@ -12,7 +14,10 @@ export default function LockScreen({ onUnlock }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onUnlock(); // simulación de login correcto
+    setPass(true);
+    setTimeout(() => {
+      onUnlock();
+    }, 1500);
   };
 
   const hours = time.toLocaleTimeString([], {
@@ -49,14 +54,27 @@ export default function LockScreen({ onUnlock }) {
         <div className="lock-avatar" />
         <div className="lock-user">Fernando Jacome</div>
 
-        <input
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-
-        <div className="lock-hint">Your password is required to log in</div>
+        {pass ? (
+          <div
+            style={{
+              padding: "0.3rem 0.3rem 0rem 0.3rem",
+              backgroundColor: "rgba(0, 0, 0, 0.15)",
+              borderRadius: "15px",
+            }}
+          >
+            <Spinner size={20} />
+          </div>
+        ) : (
+          <>
+            <input
+              type="password"
+              placeholder="Enter Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <div className="lock-hint">Your password is required to log in</div>
+          </>
+        )}
       </form>
     </div>
   );

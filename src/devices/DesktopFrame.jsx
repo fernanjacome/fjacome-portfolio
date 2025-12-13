@@ -3,7 +3,7 @@ import "./DesktopFrame.css";
 
 import BootScreen from "../screens/BootScreen";
 import LockScreen from "../screens/LockScreen";
-import DesktopUI from "../screens/DesktopUI.jsx";
+import DesktopUI from "../screens/desktop/DesktopUI.jsx";
 import macbookFrame from "/macbook.png";
 
 export default function DesktopFrame() {
@@ -18,7 +18,7 @@ export default function DesktopFrame() {
         {booting ? (
           <BootScreen onFinish={() => setBooting(false)} />
         ) : locked ? (
-          <LockScreen onUnlock={() => setLocked(false)} />
+          <LockScreen locked={!locked} onUnlock={() => setLocked(false)} />
         ) : (
           <DesktopUI />
         )}
